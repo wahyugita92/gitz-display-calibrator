@@ -11,7 +11,7 @@ import android.widget.*
 
 class MainActivity : Activity() {
     private var warmth = 75
-    private var strength = 24
+    private var strength = 10
     private lateinit var status: TextView
     private lateinit var warmthLabel: TextView
     private lateinit var strengthLabel: TextView
@@ -51,9 +51,9 @@ class MainActivity : Activity() {
         root.addView(status)
 
         root.addView(section("Pilih preset"))
-        root.addView(actionButton("iPhone-like White") { setPreset(75, 24) })
-        root.addView(actionButton("Putih netral") { setPreset(65, 18) })
-        root.addView(actionButton("Hangat lembut") { setPreset(85, 28) })
+        root.addView(actionButton("Putih lebih netral") { setPreset(75, 12) })
+        root.addView(actionButton("Koreksi ringan") { setPreset(65, 8) })
+        root.addView(actionButton("Hangat lembut") { setPreset(85, 15) })
 
         warmthLabel = section("Kehangatan: $warmth")
         root.addView(warmthLabel)
@@ -68,14 +68,14 @@ class MainActivity : Activity() {
         }
         root.addView(warmthBar)
 
-        strengthLabel = section("Kekuatan filter: $strength%")
+        strengthLabel = section("Intensitas koreksi: $strength%")
         root.addView(strengthLabel)
         strengthBar = SeekBar(this).apply {
-            max = 40
+            max = 20
             progress = strength
             setOnSeekBarChangeListener(slider { p ->
                 strength = p
-                strengthLabel.text = "Kekuatan filter: $strength%"
+                strengthLabel.text = "Intensitas koreksi: $strength%"
                 updateOverlayIfRunning()
             })
         }
@@ -97,7 +97,7 @@ class MainActivity : Activity() {
         })
 
         root.addView(TextView(this).apply {
-            text = "Cara pakai: izinkan Tampil di atas aplikasi lain, kembali ke sini, lalu tekan Aktifkan filter layar. Coba Kehangatan 75 dan Kekuatan 24% untuk melihat efeknya. Filter ini berupa lapisan warna di atas layar, bukan kalibrasi hardware LCD."
+            text = "Cara pakai: izinkan Tampil di atas aplikasi lain, kembali ke sini, lalu tekan Aktifkan filter layar. Mulai dari intensitas 8–12%. Intensitas rendah membantu menjaga kontras. Filter ini berupa lapisan warna di atas layar, bukan kalibrasi hardware LCD."
             textSize = 12f
             setTextColor(Color.rgb(100, 105, 115))
             setPadding(0, 18, 0, 0)
@@ -116,7 +116,7 @@ class MainActivity : Activity() {
 
     private fun updateLabels() {
         warmthLabel.text = "Kehangatan: $warmth"
-        strengthLabel.text = "Kekuatan filter: $strength%"
+        strengthLabel.text = "Intensitas koreksi: $strength%"
     }
 
     private fun section(textValue: String) = TextView(this).apply {
