@@ -44,11 +44,11 @@ class TintOverlayService : Service() {
 
     private fun applyTint() {
         val view = overlay ?: return
-        val alpha = (strength.coerceIn(0, 20) * 2.55f).toInt().coerceIn(0, 51)
+        val alpha = (strength.coerceIn(0, 40) * 2.55f).toInt().coerceIn(0, 102)
         val t = ((warmth - 50) / 50f).coerceIn(-1f, 1f)
-        val red = if (t >= 0) 255 else (255 - 65 * -t).toInt()
-        val green = if (t >= 0) (255 - 18 * t).toInt() else (255 - 18 * -t).toInt()
-        val blue = if (t >= 0) (255 - 90 * t).toInt() else 255
+        val red = 255
+        val green = (255 - 55 * t.coerceAtLeast(0f)).toInt().coerceIn(200, 255)
+        val blue = (255 - 170 * t.coerceAtLeast(0f)).toInt().coerceIn(85, 255)
         view.setBackgroundColor(Color.argb(alpha, red, green, blue))
     }
 
