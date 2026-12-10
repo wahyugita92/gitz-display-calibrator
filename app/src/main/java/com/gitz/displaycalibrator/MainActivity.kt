@@ -10,8 +10,8 @@ import android.view.Gravity
 import android.widget.*
 
 class MainActivity : Activity() {
-    private var warmth = 75
-    private var strength = 10
+    private var warmth = 100
+    private var strength = 8
     private lateinit var status: TextView
     private lateinit var warmthLabel: TextView
     private lateinit var strengthLabel: TextView
@@ -41,7 +41,7 @@ class MainActivity : Activity() {
             setTypeface(null, android.graphics.Typeface.BOLD)
         })
         root.addView(TextView(this).apply {
-            text = "Bantu netralkan layar yang terlihat terlalu biru."
+            text = "Koreksi kebiruan layar dengan sentuhan ringan untuk menjaga tampilan tetap jernih."
             textSize = 14f
             setTextColor(Color.rgb(90, 100, 115))
             setPadding(0, 8, 0, 18)
@@ -51,18 +51,18 @@ class MainActivity : Activity() {
         root.addView(status)
 
         root.addView(section("Pilih preset"))
-        root.addView(actionButton("Putih lebih netral") { setPreset(75, 12) })
-        root.addView(actionButton("Koreksi ringan") { setPreset(65, 8) })
-        root.addView(actionButton("Hangat lembut") { setPreset(85, 15) })
+        root.addView(actionButton("Putih netral") { setPreset(100, 8) })
+        root.addView(actionButton("Koreksi sangat ringan") { setPreset(70, 5) })
+        root.addView(actionButton("Koreksi biru lebih kuat") { setPreset(100, 12) })
 
-        warmthLabel = section("Kehangatan: $warmth")
+        warmthLabel = section("Koreksi warna biru: $warmth%")
         root.addView(warmthLabel)
         warmthBar = SeekBar(this).apply {
             max = 100
             progress = warmth
             setOnSeekBarChangeListener(slider { p ->
                 warmth = p
-                warmthLabel.text = "Kehangatan: $warmth"
+                warmthLabel.text = "Koreksi warna biru: $warmth%"
                 updateOverlayIfRunning()
             })
         }
@@ -71,7 +71,7 @@ class MainActivity : Activity() {
         strengthLabel = section("Intensitas koreksi: $strength%")
         root.addView(strengthLabel)
         strengthBar = SeekBar(this).apply {
-            max = 20
+            max = 12
             progress = strength
             setOnSeekBarChangeListener(slider { p ->
                 strength = p
@@ -87,7 +87,7 @@ class MainActivity : Activity() {
             status.text = "Status: Filter mati"
         })
         root.addView(actionButton("Reset pengaturan") {
-            warmth = 50
+            warmth = 0
             strength = 0
             warmthBar.progress = warmth
             strengthBar.progress = strength
@@ -97,7 +97,7 @@ class MainActivity : Activity() {
         })
 
         root.addView(TextView(this).apply {
-            text = "Cara pakai: izinkan Tampil di atas aplikasi lain, kembali ke sini, lalu tekan Aktifkan filter layar. Mulai dari intensitas 8–12%. Intensitas rendah membantu menjaga kontras. Filter ini berupa lapisan warna di atas layar, bukan kalibrasi hardware LCD."
+            text = "Cara pakai: izinkan Tampil di atas aplikasi lain, kembali ke sini, lalu tekan Aktifkan filter layar. Pilih Putih netral terlebih dahulu. Koreksi ini dibuat ringan agar perubahan kontras tidak terlalu terasa. Karena memakai overlay, hasilnya tetap bergantung pada karakter panel LCD dan tidak sama dengan kalibrasi hardware."
             textSize = 12f
             setTextColor(Color.rgb(100, 105, 115))
             setPadding(0, 18, 0, 0)
@@ -115,7 +115,7 @@ class MainActivity : Activity() {
     }
 
     private fun updateLabels() {
-        warmthLabel.text = "Kehangatan: $warmth"
+        warmthLabel.text = "Koreksi warna biru: $warmth%"
         strengthLabel.text = "Intensitas koreksi: $strength%"
     }
 
