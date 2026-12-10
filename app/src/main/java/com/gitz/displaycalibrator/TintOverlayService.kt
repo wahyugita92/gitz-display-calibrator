@@ -44,11 +44,11 @@ class TintOverlayService : Service() {
 
     private fun applyTint() {
         val view = overlay ?: return
-        val alpha = (strength.coerceIn(0, 20) * 2.55f).toInt().coerceIn(0, 51)
-        val t = ((warmth - 50) / 50f).coerceIn(-1f, 1f)
+        val alpha = (strength.coerceIn(0, 12) * 2.55f).toInt().coerceIn(0, 31)
+        val t = (warmth / 100f).coerceIn(0f, 1f)
         val red = 255
-        val green = (255 - 24 * t.coerceAtLeast(0f)).toInt().coerceIn(231, 255)
-        val blue = (255 - 105 * t.coerceAtLeast(0f)).toInt().coerceIn(150, 255)
+        val green = (255 - 12 * t).toInt().coerceIn(243, 255)
+        val blue = (255 - 75 * t).toInt().coerceIn(180, 255)
         view.setBackgroundColor(Color.argb(alpha, red, green, blue))
     }
 
@@ -63,7 +63,7 @@ class TintOverlayService : Service() {
 
     companion object {
         const val ACTION_UPDATE = "com.gitz.displaycalibrator.UPDATE"
-        @Volatile var warmth: Int = 65
-        @Volatile var strength: Int = 10
+        @Volatile var warmth: Int = 100
+        @Volatile var strength: Int = 8
     }
 }
